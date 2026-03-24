@@ -1,3 +1,8 @@
-Set-ExecutionPolicy -Scope Process Bypass
+#normal Setup
+1. --> Set-ExecutionPolicy -Scope Process Bypass
+2. --> .\start-dev.ps1
 
-.\start-dev.ps1
+#if you interupt the download
+1. --> cd ..
+2. --> Remove-Item -Recurse -Force .\backend\.venv
+3. --> .\start-dev.ps1
