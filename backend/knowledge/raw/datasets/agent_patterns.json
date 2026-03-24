@@ -1,0 +1,113 @@
+[
+  {
+    "task_type": "build_task_specific_ai",
+    "goal_pattern": "Create a specialized AI workflow for a user request",
+    "recommended_agents": [
+      "planner",
+      "researcher",
+      "generator",
+      "verifier"
+    ],
+    "planning_pattern": [
+      "understand the user goal",
+      "break the goal into smaller tasks",
+      "assign each task to the right agent role",
+      "generate the required output",
+      "verify quality and correctness",
+      "revise if verification fails"
+    ],
+    "best_practices": [
+      "keep each agent focused on one responsibility",
+      "pass shared context between agents",
+      "reuse strong patterns from past successful runs",
+      "store outputs and verifier feedback for retrieval later",
+      "align output to the user's actual environment"
+    ],
+    "common_failures": [
+      "tasks are too vague",
+      "generator skips environment constraints",
+      "research is too generic",
+      "verifier feedback is ignored",
+      "retrieved memory is not used properly"
+    ],
+    "verification_rules": [
+      "check whether the task output matches the requested deliverable",
+      "check whether the output is practical and executable",
+      "check whether the output follows project constraints",
+      "check whether earlier feedback has been applied"
+    ]
+  },
+  {
+    "task_type": "dataset_integration",
+    "goal_pattern": "Feed external knowledge into the system so agents can retrieve it during task execution",
+    "recommended_agents": [
+      "researcher",
+      "generator",
+      "verifier"
+    ],
+    "planning_pattern": [
+      "identify the knowledge sources",
+      "load and clean the files",
+      "split large files into chunks",
+      "embed the chunks",
+      "store embeddings in vector memory",
+      "retrieve relevant chunks during generation"
+    ],
+    "best_practices": [
+      "separate run memory from external knowledge memory",
+      "store useful metadata with every chunk",
+      "start with simple formats like txt, md, json, and csv",
+      "test retrieval with a few files before scaling up",
+      "keep chunk sizes consistent"
+    ],
+    "common_failures": [
+      "trying to ingest too many file types at once",
+      "missing metadata",
+      "chunks are too large",
+      "knowledge is indexed but never queried",
+      "the same collection mixes unrelated content"
+    ],
+    "verification_rules": [
+      "confirm files were actually indexed",
+      "confirm Chroma contains the new collection",
+      "confirm retrieval returns relevant chunks",
+      "confirm agents use the retrieved context in their outputs"
+    ]
+  },
+  {
+    "task_type": "code_generation_task",
+    "goal_pattern": "Generate code or implementation details for a project task",
+    "recommended_agents": [
+      "planner",
+      "researcher",
+      "generator",
+      "verifier"
+    ],
+    "planning_pattern": [
+      "define exactly what file or feature needs to be built",
+      "identify dependencies and environment assumptions",
+      "research best practices or similar patterns",
+      "generate code",
+      "verify logic, structure, and constraints"
+    ],
+    "best_practices": [
+      "generate code that matches the current project style",
+      "keep the code simple and maintainable",
+      "include only the necessary changes",
+      "avoid claiming the code was executed",
+      "provide short run instructions when helpful"
+    ],
+    "common_failures": [
+      "code does not match the project structure",
+      "imports are inconsistent",
+      "generated code is too broad",
+      "feedback from verifier is not applied"
+    ],
+    "verification_rules": [
+      "check syntax and structure",
+      "check consistency with surrounding files",
+      "check that the output solves the requested problem",
+      "check whether the implementation is realistic for the environment"
+    ]
+  }
+]

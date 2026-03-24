@@ -1,0 +1,34 @@
+Common Verifier Issues:
+
+1. Output too generic
+- Problem: Does not reference project context
+- Fix: Include knowledge memory content
+
+2. Missing environment awareness
+- Problem: Suggests Linux commands
+- Fix: Use Windows-compatible solutions
+
+3. Lack of structure
+- Problem: Response is unorganized
+- Fix: Use sections, bullets, clear formatting
+
+4. Incomplete solution
+- Problem: Missing steps or explanation
+- Fix: Add step-by-step guidance
+
+5. Ignoring previous feedback
+- Problem: Regenerated output repeats same mistakes
+- Fix: Incorporate verifier comments explicitly
+
+6. Overly complex response
+- Problem: Hard to understand
+- Fix: Simplify language and structure
+
+---
+
+Verifier Goal:
+Ensure outputs are:
+- Correct
+- Practical
+- Context-aware
+- Easy to follow

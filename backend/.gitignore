@@ -1,0 +1,84 @@
+################################
+# Python cache / compiled files
+################################
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.py[cod]
+*$py.class
+
+################################
+# Python virtual environments
+################################
+.venv/
+venv/
+env/
+ENV/
+
+################################
+# Python build artifacts
+################################
+build/
+dist/
+*.egg-info/
+.eggs/
+
+################################
+# Local environment config
+################################
+.env
+.env.*
+!.env.example
+
+################################
+# Runtime data (machine specific)
+################################
+/runs/
+/memory/
+/vectorstore/
+
+################################
+# Database files
+################################
+*.sqlite
+*.sqlite3
+*.db
+
+################################
+# Logs
+################################
+*.log
+logs/
+
+################################
+# Frontend (Next.js / Node)
+################################
+node_modules/
+.next/  
+out/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+################################
+# Test / coverage artifacts
+################################
+.coverage
+coverage/
+pytest_cache/
+
+################################
+# OS / Editor junk
+################################
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+################################
+# Misc
+################################
+*.swp
+*.swo
+*.tmp

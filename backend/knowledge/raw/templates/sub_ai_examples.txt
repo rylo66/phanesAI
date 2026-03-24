@@ -1,0 +1,125 @@
+Example 1
+Task Type: Build a task-specific coding assistant
+
+User Goal:
+Create a small AI workflow that helps generate backend code for a project using local tools.
+
+Planning Pattern:
+1. understand the user's exact backend need
+2. identify environment constraints
+3. research best practices for the stack
+4. generate the required file or code change
+5. verify the output against the task
+
+Expected Agent Roles:
+- planner for task breakdown
+- researcher for stack rules and context
+- generator for code output
+- verifier for review and feedback
+
+Strong Output Pattern:
+- clearly state the file to edit
+- generate only the needed code
+- explain how it fits into the current structure
+- avoid pretending the code was run
+
+Common Failure:
+The output is too generic and does not match the current project files.
+
+Better Approach:
+Use retrieved project structure and previous successful patterns before generating code.
+
+
+Example 2
+Task Type: Integrate a knowledge dataset into memory
+
+User Goal:
+Feed structured external knowledge into the system so future tasks can retrieve it.
+
+Planning Pattern:
+1. identify supported file types
+2. create a knowledge folder structure
+3. load file contents into text
+4. split text into chunks
+5. generate embeddings
+6. store embeddings in a dedicated collection
+7. test retrieval
+
+Expected Agent Roles:
+- planner to define the ingestion steps
+- researcher to identify good knowledge formats
+- generator to write the indexing code
+- verifier to confirm indexing and retrieval work properly
+
+Strong Output Pattern:
+- separate run memory from knowledge memory
+- store metadata like file name, type, category, and chunk index
+- start with txt, md, json, and csv
+- test small before scaling
+
+Common Failure:
+Knowledge is indexed into storage but never used during generation.
+
+Better Approach:
+Update retrieval in the generator and researcher so the new knowledge actually affects future outputs.
+
+
+Example 3
+Task Type: Produce a technical explanation for a team
+
+User Goal:
+Explain how the multi-agent system works in a simple and project-ready way.
+
+Planning Pattern:
+1. identify the core parts of the architecture
+2. explain each agent's responsibility
+3. describe how data flows through the system
+4. connect the explanation to current code
+5. keep the language simple and practical
+
+Expected Agent Roles:
+- planner to organize the explanation
+- researcher to gather system facts
+- generator to write the explanation
+- verifier to check clarity and correctness
+
+Strong Output Pattern:
+- explain the big picture first
+- move from user input to agent workflow
+- connect the explanation to real code structure
+- use simple wording instead of abstract AI language
+
+Common Failure:
+The explanation sounds impressive but does not really describe how the project works.
+
+Better Approach:
+Tie the explanation directly to planner, researcher, generator, verifier, memory, and retrieval.
+
+
+Example 4
+Task Type: Improve an output after verifier feedback
+
+User Goal:
+Revise a weak result after the verifier reports missing details.
+
+Planning Pattern:
+1. read the verifier feedback carefully
+2. identify exactly what must be fixed
+3. preserve the useful parts of the original result
+4. generate a corrected version
+5. ensure the feedback is actually applied
+
+Expected Agent Roles:
+- generator to revise the output
+- verifier to confirm the revision is stronger
+
+Strong Output Pattern:
+- explicitly fix the reported issue
+- improve precision, structure, and usefulness
+- do not ignore constraints from the earlier task
+
+Common Failure:
+The second output repeats the same issue as the first one.
+
+Better Approach:
+Treat verifier feedback as a required correction, not as optional advice.
